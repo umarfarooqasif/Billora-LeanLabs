@@ -1,11 +1,10 @@
-# Web dashboard
+# Billora — Web dashboard
 
-Next.js (App Router, TypeScript). See `docs/phase6.md` in the repo root.
+The Next.js and TypeScript interface for managing customers, billing, collections and administration.
 
-* `src/lib/bff-core.ts` : the proxy, cookie and token-refresh logic (pure, fully unit-tested)
-* `src/app/bff/[...path]` : forwards browser requests to the API with the token attached
-* `src/app/auth/*` : login and logout
-* `src/app/(app)/*` : the screens (dashboard, customers, import)
+Browser requests pass through a same-origin backend proxy. Authentication and token refresh are handled by the proxy.
+
+## Development
 
 ```bash
 npm install
@@ -14,4 +13,13 @@ npm test
 npm run build
 ```
 
-`API_URL` (default `http://api:8000`) is the address of the API as seen from this container.
+Set `API_URL` to the backend address reachable from the web service (default: `http://api:8000`).
+
+## Source layout
+
+- `src/app/(app)/`: dashboard screens
+- `src/app/bff/[...path]/`: API proxy
+- `src/app/auth/`: login and logout
+- `src/lib/bff-core.ts`: proxy and token refresh logic
+
+See [dashboard implementation notes](../docs/phase6.md) for details.
