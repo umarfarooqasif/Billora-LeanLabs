@@ -50,7 +50,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <MeContext.Provider value={me}>
       <div className="shell">
         <nav className="side" aria-label="Main">
-          <div className="brand">ISP Billing</div>
+          <div className="brand">Billora</div>
           {visibleNav(me.permissions).map((n) => (
             <Link key={n.href} href={n.href} className={isActive(pathname, n.href) ? "active" : ""}>
               {n.label}
