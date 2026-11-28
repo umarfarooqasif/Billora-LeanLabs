@@ -1,25 +1,24 @@
-# Collector app (Flutter)
+# Billora — Collector app
 
-Offline-first field collection for the ISP billing system. See `docs/phase4.md` in the repo root.
+A Flutter app for field collections. Collectors can access assigned customer records, record payments offline and synchronize pending transactions when connectivity returns.
 
-```bash
-flutter pub get
-flutter test            # unit tests (money, search, receipt numbers, offline sync rules)
-flutter analyze
-flutter run             # on a device; enter your server address on the login screen
-flutter build apk --release
-```
+## Setup
 
-Android needs no extra setup for this phase. `flutter_secure_storage` requires `minSdkVersion 23`
-(set `minSdk = 23` in `android/app/build.gradle` after running `flutter create .` once; see below).
-
-## First-time project files
-
-This folder contains the Dart sources and `pubspec.yaml`. Generate the platform folders once:
+Generate the platform folders if they are missing:
 
 ```bash
-cd mobile/collector_app
 flutter create . --org com.example.isp --project-name isp_collector --platforms android,ios
 ```
 
-`flutter create .` keeps the existing `lib/`, `test/` and `pubspec.yaml`.
+Then run:
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+Enter the server address on the login screen. Android requires a minimum SDK of 23 for secure storage. To build an APK, run `flutter build apk --release`.
+
+CI currently uses Flutter 3.44.0. See [collector implementation notes](../../docs/phase4.md) for synchronization and receipt numbering rules.
