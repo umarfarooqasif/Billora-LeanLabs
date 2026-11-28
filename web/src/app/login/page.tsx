@@ -42,7 +42,7 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
       <form className="login-card" onSubmit={submit}>
-        <h1>ISP Billing</h1>
+        <h1>Billora</h1>
         <p className="muted">Log in to continue</p>
         <label htmlFor="u">Username</label>
         <input id="u" type="text" autoComplete="username" autoFocus required value={username}
