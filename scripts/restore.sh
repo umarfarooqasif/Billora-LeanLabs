@@ -48,7 +48,10 @@ if [ "$MODE" = "verify" ]; then
   echo "[restore] verifying $SRC in a scratch database (live data is untouched)"
   psql_admin -c "DROP DATABASE IF EXISTS isp_restore_test WITH (FORCE)" >/dev/null
   psql_admin -c "CREATE DATABASE isp_restore_test" >/dev/null
-  trap 'psql_admin -c "DROP DATABASE IF EXISTS isp_restore_test WITH (FORCE)" >/dev/null 2>&1 || true;; rm -rf "$TMP"' EXIT
+  # Invoked indirectly by the EXIT trap.
+  # shellcheck disable=SC2317,SC2329
+  cleanup() { psql_admin -c "DROP DATABASE IF EXISTS isp_restore_test WITH (FORCE)" >/dev/null 2>&1 || true; }
+  trap 'cleanup; rm -rf "$TMP"' EXIT
   dc exec -T postgres pg_restore -U isp -d isp_restore_test --no-owner --exit-on-error < "$TMP/db.dump"
   q() { dc exec -T postgres psql -U isp -d isp_restore_test -tA -v ON_ERROR_STOP=1 -c "$1" | tr -d '[:space:]'; }
   tables="$(q "SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")"
