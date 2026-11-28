@@ -19,8 +19,8 @@ Thermal printer integration is planned separately. See the [implementation notes
 On a fresh Ubuntu or Debian VM:
 
 ```bash
-git clone https://github.com/umarfarooqasif/ISPNMS.git
-cd ISPNMS
+git clone https://github.com/umarfarooqasif/Billora-LeanLabs.git
+cd Billora-LeanLabs
 sudo ./install.sh
 ```
 
