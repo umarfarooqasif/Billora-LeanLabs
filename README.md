@@ -50,4 +50,4 @@ python -m pytest
 Layout: `backend/` (FastAPI, SQLAlchemy, Alembic), `scripts/` (backup/restore/update),
 `docs/`, `web/` and `mobile/` (placeholders for later phases), `storage/` (uploaded files, not in git).
 
-Never commit real customer data (the Wasooli PDF, backups, `.env`): `.gitignore` already blocks them.
+Never commit real customer data (the legacy customer PDF, backups, `.env`): `.gitignore` already blocks them.
