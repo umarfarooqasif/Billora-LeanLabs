@@ -65,13 +65,13 @@ export default function ImportPage() {
 
   return (
     <>
-      <PageHeader title="Import customers" subtitle="Upload the Wasooli PDF. Nothing is added until you review and confirm." />
+      <PageHeader title="Import customers" subtitle="Upload the legacy customer PDF. Nothing is added until you review and confirm." />
 
       {can("import.upload") && (
-        <Card title="Upload a Wasooli PDF">
+        <Card title="Upload a legacy customer PDF">
           <form onSubmit={onSubmit}>
             <div className="toolbar">
-              <input ref={fileInput} type="file" accept="application/pdf,.pdf" aria-label="Wasooli PDF"
+              <input ref={fileInput} type="file" accept="application/pdf,.pdf" aria-label="legacy customer PDF"
                 onChange={(e) => onPick(e.target.files?.[0] ?? null)} />
               <button className="btn" type="submit" disabled={!file || busy}>
                 {busy ? "Uploading…" : "Upload and check"}
